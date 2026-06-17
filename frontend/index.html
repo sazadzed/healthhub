@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub - Encyclopedia & Interactive Tools</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        // FOUC prevention: apply saved theme before stylesheet finishes loading
+        (function () {
+            try {
+                var saved = localStorage.getItem('health_theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* localStorage may be blocked */ }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Consistent Navigation Header -->
+    <header class="header-nav">
+        <div class="header-container">
+            <a href="index.html" class="logo"><span>❤️</span> HealthHub</a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="tools.html">Tools</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm-1-13h2v3h-2V2zm0 17h2v3h-2v-3zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM4.22 4.22l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zm12.34 12.34l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zM4.22 19.78l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41zm12.34-12.34l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41z"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section glass-card" style="margin-bottom: var(--spacing-xl); text-align: center; padding: var(--spacing-xl);">
+            <h1 style="font-size: 2.5rem; margin-bottom: var(--spacing-md); line-height: 1.2;">Your Journey to Better Health Starts Here</h1>
+            <p style="font-size: 1.1rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto; margin-bottom: var(--spacing-lg);">
+                Access peer-reviewed encyclopedia articles, calculate personalized nutritional targets, and track your metrics using our premium health tool suite.
+            </p>
+            <a href="categories.html" class="btn btn-primary">Browse Encyclopedia</a>
+        </section>
+
+        <!-- Featured Articles Section -->
+        <section class="featured-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: var(--spacing-md);">Featured Articles</h2>
+            
+            <div class="articles-grid">
+                <!-- Featured Article 1 -->
+                <article class="glass-card article-card" data-id="1">
+                    <div class="article-category">Nutrition</div>
+                    <h3>Understanding Macronutrients: A Beginner's Guide</h3>
+                    <p class="article-summary">
+                        Learn the roles of carbohydrates, proteins, and fats in fueling your daily activity levels and supporting vital physiological functions.
+                    </p>
+                    <div class="article-footer">
+                        <span class="read-time">5 min read</span>
+                        <button class="bookmark-btn" aria-label="Bookmark article" data-id="1">
+                            <svg viewBox="0 0 24 24" width="18" height="18">
+                                <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Featured Article 2 -->
+                <article class="glass-card article-card" data-id="2">
+                    <div class="article-category">Fitness</div>
+                    <h3>The Science of High-Intensity Interval Training</h3>
+                    <p class="article-summary">
+                        Discover how short, explosive workouts can trigger mitochondrial adaptation, speed up metabolic processes, and save you hours in the gym.
+                    </p>
+                    <div class="article-footer">
+                        <span class="read-time">6 min read</span>
+                        <button class="bookmark-btn" aria-label="Bookmark article" data-id="2">
+                            <svg viewBox="0 0 24 24" width="18" height="18">
+                                <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Featured Article 3 -->
+                <article class="glass-card article-card" data-id="3">
+                    <div class="article-category">Mental Health</div>
+                    <h3>Mindfulness Meditation and Stress Reduction</h3>
+                    <p class="article-summary">
+                        Trace the neurological pathways influenced by meditative practice, proving clinical benefits for chronic stress and emotional regulation.
+                    </p>
+                    <div class="article-footer">
+                        <span class="read-time">8 min read</span>
+                        <button class="bookmark-btn" aria-label="Bookmark article" data-id="3">
+                            <svg viewBox="0 0 24 24" width="18" height="18">
+                                <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- General Health Encyclopedia Information -->
+        <section class="info-section glass-card" style="margin-top: var(--spacing-xl);">
+            <h2 style="font-size: 1.5rem; margin-bottom: var(--spacing-md); color: var(--primary-hover);">Evidence-Based Quality Standards</h2>
+            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                All medical entries and calculator formulas presented in HealthHub align with guidelines established by major international health authorities (such as the World Health Organization and national health councils).
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+                <div style="padding: var(--spacing-md); background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid var(--glass-border);">
+                    <h4 style="margin-bottom: var(--spacing-xs); color: var(--text-main);">Verified Formulas</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">BMI uses standard metric heights. Calories calculations rely on the Mifflin-St Jeor equation.</p>
+                </div>
+                <div style="padding: var(--spacing-md); background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid var(--glass-border);">
+                    <h4 style="margin-bottom: var(--spacing-xs); color: var(--text-main);">Local Privacy</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary);">Bookmarks are preserved on your device via localStorage, keeping your preferences personal and private.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 HealthHub. All information is for educational purposes only.</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/articles-data.js"></script>
+</body>
+</html>

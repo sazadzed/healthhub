@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub - Interactive Health Tools</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        // FOUC prevention: apply saved theme before stylesheet finishes loading
+        (function () {
+            try {
+                var saved = localStorage.getItem('health_theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* localStorage may be blocked */ }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Consistent Navigation Header -->
+    <header class="header-nav">
+        <div class="header-container">
+            <a href="index.html" class="logo"><span>❤️</span> HealthHub</a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="tools.html" class="active">Tools</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm-1-13h2v3h-2V2zm0 17h2v3h-2v-3zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM4.22 4.22l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zm12.34 12.34l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zM4.22 19.78l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41zm12.34-12.34l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41z"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="font-size: 2.2rem; margin-bottom: var(--spacing-sm);">Health Calculators</h1>
+        <p style="color: var(--text-secondary); margin-bottom: var(--spacing-xl);">Use our interactive tools to calculate body mass indices and daily energy requirement parameters.</p>
+
+        <div class="tools-layout">
+            
+            <!-- BMI Calculator Section -->
+            <section class="tool-section glass-card">
+                <h2>BMI Calculator</h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                    Calculate BMI categories based on standard metric inputs. Appropriate for ages 18+.
+                </p>
+                
+                <form id="bmi-form" novalidate>
+                    <!-- Weight field -->
+                    <div class="form-group">
+                        <label for="bmi-weight">Weight (kg)</label>
+                        <input type="number" id="bmi-weight" class="form-input" required min="10" max="300" step="0.1" placeholder="e.g. 70">
+                        <span class="error-message">Please enter a valid weight (10 - 300 kg).</span>
+                    </div>
+
+                    <!-- Height field -->
+                    <div class="form-group">
+                        <label for="bmi-height">Height (cm)</label>
+                        <input type="number" id="bmi-height" class="form-input" required min="50" max="250" step="1" placeholder="e.g. 175">
+                        <span class="error-message">Please enter a valid height (50 - 250 cm).</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Calculate BMI</button>
+                </form>
+
+                <!-- BMI Result Card (initially hidden) -->
+                <div id="bmi-result-card" class="result-card glass-card hidden">
+                    <h3 style="font-size: 1.15rem;">Your BMI: <span id="bmi-val">-</span></h3>
+                    <p style="font-size: 0.95rem; margin-top: var(--spacing-xs);">Classification: <strong id="bmi-cat">-</strong></p>
+
+                    <!-- BMI gauge bar -->
+                    <div class="bmi-bar-container">
+                        <div id="bmi-bar-pointer" class="bmi-pointer" style="left: 0%;"></div>
+                    </div>
+
+                    <p id="bmi-suggestion" class="result-suggestion"></p>
+                </div>
+            </section>
+
+            <!-- Calorie Calculator Section -->
+            <section class="tool-section glass-card">
+                <h2>Calorie Calculator</h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: var(--spacing-sm);">
+                    Find daily energy requirements using the Mifflin-St Jeor formula and activity coefficients.
+                </p>
+                
+                <form id="calorie-form" novalidate>
+                    <div class="form-grid">
+                        <!-- Age field -->
+                        <div class="form-group">
+                            <label for="calorie-age">Age (years)</label>
+                            <input type="number" id="calorie-age" class="form-input" required min="15" max="100" placeholder="e.g. 25">
+                            <span class="error-message">Please enter a valid age (15 - 100).</span>
+                        </div>
+
+                        <!-- Gender field -->
+                        <div class="form-group">
+                            <label for="calorie-gender">Biological Gender</label>
+                            <select id="calorie-gender" class="form-input" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                            <span class="error-message">Select biological gender.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <!-- Weight field -->
+                        <div class="form-group">
+                            <label for="calorie-weight">Weight (kg)</label>
+                            <input type="number" id="calorie-weight" class="form-input" required min="30" max="200" step="0.1" placeholder="e.g. 70">
+                            <span class="error-message">Enter weight (30 - 200 kg).</span>
+                        </div>
+
+                        <!-- Height field -->
+                        <div class="form-group">
+                            <label for="calorie-height">Height (cm)</label>
+                            <input type="number" id="calorie-height" class="form-input" required min="100" max="250" step="1" placeholder="e.g. 175">
+                            <span class="error-message">Enter height (100 - 250 cm).</span>
+                        </div>
+                    </div>
+
+                    <!-- Activity field -->
+                    <div class="form-group">
+                        <label for="calorie-activity">Activity Level</label>
+                        <select id="calorie-activity" class="form-input" required>
+                            <option value="" disabled selected>Select activity factor</option>
+                            <option value="1.2">Sedentary (no activity)</option>
+                            <option value="1.375">Lightly Active (exercise 1-3 days/week)</option>
+                            <option value="1.55">Moderately Active (exercise 3-5 days/week)</option>
+                            <option value="1.725">Very Active (exercise 6-7 days/week)</option>
+                            <option value="1.9">Extra Active (intense training/manual labor)</option>
+                        </select>
+                        <span class="error-message">Select an activity coefficient.</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Calculate Calories</button>
+                </form>
+
+                <!-- Calorie Result Card (initially hidden) -->
+                <div id="calorie-result-card" class="result-card glass-card hidden">
+                    <h3 style="font-size: 1.15rem; margin-bottom: var(--spacing-xs);">Daily Expenditure</h3>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-hover); margin-bottom: var(--spacing-md);">
+                        <span id="calorie-val">-</span> kcal/day
+                    </p>
+                    <p id="calorie-desc" class="result-description" style="margin-bottom: var(--spacing-md); color: var(--text-secondary);">
+                        Estimated maintenance daily energy expenditure.
+                    </p>
+                    
+                    <div class="calorie-scenarios">
+                        <div class="scenario">
+                            <strong>Mild Loss (-0.25kg)</strong>
+                            <span id="calorie-lose-mild">-</span>
+                        </div>
+                        <div class="scenario">
+                            <strong>Loss (-0.5kg)</strong>
+                            <span id="calorie-lose">-</span>
+                        </div>
+                        <div class="scenario">
+                            <strong>Gain (+0.5kg)</strong>
+                            <span id="calorie-gain">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 HealthHub. All information is for educational purposes only.</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/tools.js"></script>
+</body>
+</html>

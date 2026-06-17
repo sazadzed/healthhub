@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub - Categories & Search</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script>
+        // FOUC prevention: apply saved theme before stylesheet finishes loading
+        (function () {
+            try {
+                var saved = localStorage.getItem('health_theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) { /* localStorage may be blocked */ }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Consistent Navigation Header -->
+    <header class="header-nav">
+        <div class="header-container">
+            <a href="index.html" class="logo"><span>❤️</span> HealthHub</a>
+            <button id="menu-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="tools.html">Tools</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8a3 3 0 110-6 3 3 0 010 6zm-1-13h2v3h-2V2zm0 17h2v3h-2v-3zM2 11h3v2H2v-2zm17 0h3v2h-3v-2zM4.22 4.22l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zm12.34 12.34l1.42 1.42 1.79 1.79-1.41 1.42-1.79-1.79-1.42-1.42 1.41-1.42zM4.22 19.78l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41zm12.34-12.34l1.42-1.42 1.79-1.79 1.42 1.41-1.79 1.79-1.42 1.42-1.42-1.41z"/>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search and Filters Dashboard -->
+        <section class="search-filter-section glass-card" style="margin-bottom: var(--spacing-xl);">
+            <h1 style="font-size: 2rem; margin-bottom: var(--spacing-md);">Encyclopedia Search</h1>
+            <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">Filter by health categories or use the search bar to locate specific information instantly.</p>
+            
+            <!-- Search bar -->
+            <div class="search-box">
+                <input type="text" id="search-input" class="form-input" placeholder="Search by title, author, or keyword..." aria-label="Search articles">
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters">
+                <button class="category-btn active" data-category="All">All Categories</button>
+                <button class="category-btn" data-category="Nutrition">Nutrition</button>
+                <button class="category-btn" data-category="Fitness">Fitness</button>
+                <button class="category-btn" data-category="Mental Health">Mental Health</button>
+                <button class="category-btn" data-category="General">General</button>
+            </div>
+        </section>
+
+        <!-- Dynamic Articles Container -->
+        <section class="articles-section">
+            <h2 style="font-size: 1.5rem; margin-bottom: var(--spacing-md);">Articles</h2>
+            
+            <div id="articles-container" class="articles-grid">
+                <!-- Skeleton cards visible during initial render or dynamic fetch state -->
+                <div class="glass-card article-card skeleton-card">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text short"></div>
+                </div>
+                <div class="glass-card article-card skeleton-card">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text short"></div>
+                </div>
+                <div class="glass-card article-card skeleton-card">
+                    <div class="skeleton skeleton-image"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text short"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 HealthHub. All information is for educational purposes only.</p>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/articles-data.js"></script>
+    <script src="js/categories.js"></script>
+</body>
+</html>
